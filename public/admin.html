@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><head><title>Área do autor — Meu Blog</title>
+<meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:wght@400;600&display=swap">
+<link rel="stylesheet" href="/css/style.css"></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="/">Meu Blog</a><button class="ghost" id="logout" hidden>Sair</button></div></header>
+<main><div class="wrap">
+  <section class="panel" id="login">
+    <h1 style="font-size:1.4rem">Entrar</h1>
+    <label for="u">Usuário</label><input type="text" id="u" autocomplete="username">
+    <label for="p">Senha</label><input type="password" id="p" autocomplete="current-password">
+    <p class="error" id="loginErr" role="alert"></p>
+    <button id="loginBtn">Entrar</button>
+  </section>
+  <section id="dash" hidden>
+    <div class="panel">
+      <h1 style="font-size:1.4rem" id="formTitle">Novo post</h1>
+      <input type="hidden" id="postId">
+      <label for="t">Título</label><input type="text" id="t">
+      <label for="e">Resumo (opcional)</label><input type="text" id="e" maxlength="200">
+      <label for="c">Texto (separe parágrafos com uma linha em branco)</label><textarea id="c"></textarea>
+      <label class="check"><input type="checkbox" id="pub"> Publicar no blog</label>
+      <p class="error" id="formErr" role="alert"></p>
+      <div class="row"><button id="save">Salvar post</button><button class="ghost" id="reset">Limpar</button></div>
+    </div>
+    <div class="panel"><h2 style="margin-top:0;font-size:1.1rem">Seus posts</h2><div id="items"></div></div>
+  </section>
+</div></main>
+<script src="/js/admin.js"></script></body></html>

@@ -36,7 +36,7 @@ async function load() {
     const row = document.createElement('div'); row.className = 'admin-item';
     const info = document.createElement('div'); info.append(p.title + ' ');
     const tag = document.createElement('span'); tag.className = 'tag';
-    tag.textContent = p.published ? '(publicado)' : '(rascunho)'; info.append(tag);
+    tag.textContent = (p.published ? '(publicado' : '(rascunho') + ' · ' + new Date(p.created_at).toLocaleDateString('pt-BR') + ')'; info.append(tag);
     const edit = document.createElement('button'); edit.className = 'ghost'; edit.textContent = 'Editar';
     edit.onclick = () => fill(p);
     const del = document.createElement('button'); del.className = 'danger'; del.textContent = 'Excluir';
@@ -49,10 +49,11 @@ async function load() {
 function fill(p) {
   $('postId').value = p.id; $('t').value = p.title; $('e').value = p.excerpt;
   $('c').value = p.content; $('pub').checked = !!p.published;
+  $('d').value = new Date(p.created_at).toLocaleDateString('sv-SE');
   $('formTitle').textContent = 'Editar post'; window.scrollTo({ top: 0 });
 }
 function clearForm() {
-  ['postId', 't', 'e', 'c'].forEach((i) => ($(i).value = '')); $('pub').checked = false;
+  ['postId', 't', 'e', 'c', 'd'].forEach((i) => ($(i).value = '')); $('pub').checked = false;
   $('formTitle').textContent = 'Novo post'; $('formErr').textContent = '';
 }
 $('reset').onclick = clearForm;
@@ -60,7 +61,7 @@ $('reset').onclick = clearForm;
 $('save').onclick = async () => {
   $('formErr').textContent = '';
   const id = $('postId').value;
-  const body = { title: $('t').value, excerpt: $('e').value, content: $('c').value, published: $('pub').checked };
+  const body = { title: $('t').value, excerpt: $('e').value, content: $('c').value, published: $('pub').checked, date: $('d').value };
   try {
     await api(id ? `/api/admin/posts/${id}` : '/api/admin/posts', id ? 'PUT' : 'POST', body);
     clearForm(); load();

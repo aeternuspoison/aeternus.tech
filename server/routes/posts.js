@@ -29,7 +29,9 @@ function validate(body) {
   const plain = content.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/[*#]/g, '').replace(/\s+/g, ' ').trim();
   const excerpt = String(body.excerpt || '').trim() || plain.slice(0, 180);
-  return { title, content, excerpt, published: !!body.published };
+  const date = String(body.date || '').trim();
+  if (date && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(new Date(date)))) return { error: 'Data de publicação inválida.' };
+  return { title, content, excerpt, published: !!body.published, created_at: date ? `${date}T12:00:00Z` : null };
 }
 
 // ---------- Público ----------
@@ -58,8 +60,8 @@ admin.post('/', wrap(async (req, res) => {
   const v = validate(req.body);
   if (v.error) return res.status(400).json(v);
   const { rows } = await query(
-    'INSERT INTO posts (title, slug, excerpt, content, published) VALUES ($1,$2,$3,$4,$5) RETURNING id',
-    [v.title, await uniqueSlug(v.title), v.excerpt, v.content, v.published]);
+    'INSERT INTO posts (title, slug, excerpt, content, published, created_at) VALUES ($1,$2,$3,$4,$5, COALESCE($6::timestamptz, now())) RETURNING id',
+    [v.title, await uniqueSlug(v.title), v.excerpt, v.content, v.published, v.created_at]);
   res.status(201).json({ id: rows[0].id });
 }));
 
@@ -68,8 +70,8 @@ admin.put('/:id', wrap(async (req, res) => {
   const v = validate(req.body);
   if (v.error) return res.status(400).json(v);
   const r = await query(
-    `UPDATE posts SET title=$1, slug=$2, excerpt=$3, content=$4, published=$5, updated_at=now() WHERE id=$6`,
-    [v.title, await uniqueSlug(v.title, id), v.excerpt, v.content, v.published, id]);
+    `UPDATE posts SET title=$1, slug=$2, excerpt=$3, content=$4, published=$5, created_at=COALESCE($7::timestamptz, created_at), updated_at=now() WHERE id=$6`,
+    [v.title, await uniqueSlug(v.title, id), v.excerpt, v.content, v.published, id, v.created_at]);
   if (!r.rowCount) return res.status(404).json({ error: 'Post não encontrado.' });
   res.json({ ok: true });
 }));

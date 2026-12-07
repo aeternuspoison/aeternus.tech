@@ -30,7 +30,7 @@ async function renderPost() {
   const res = await fetch(`/api/posts/${encodeURIComponent(slug || '')}`);
   if (!res.ok) { box.textContent = 'Post não encontrado.'; return; }
   const p = await res.json();
-  document.title = `${p.title} — Meu Blog`;
+  document.title = `${p.title} — aeternus.tech`;
   box.replaceChildren(el('h1', {}, p.title), el('span', { className: 'meta' }, fmt(p.created_at)),
     el('div', { style: 'margin-top:2rem' }, ...p.content.split(/\n{2,}/).map((t) => el('p', {}, t))));
 }

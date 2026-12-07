@@ -68,3 +68,47 @@ $('save').onclick = async () => {
 };
 
 show(!!tok());
+
+// ---- Barra de ferramentas do editor ----
+const ta = $('c');
+function insertAtCursor(text, selectFrom, selectTo) {
+  const s = ta.selectionStart;
+  ta.setRangeText(text, s, ta.selectionEnd, 'end');
+  ta.focus();
+  if (selectFrom !== undefined) ta.setSelectionRange(s + selectFrom, s + selectTo);
+  refreshPreview();
+}
+function wrapSelection(before, after, placeholder) {
+  const s = ta.selectionStart, e = ta.selectionEnd;
+  const sel = ta.value.slice(s, e) || placeholder;
+  ta.setRangeText(before + sel + after, s, e, 'end');
+  ta.focus(); refreshPreview();
+}
+$('bBold').onclick = () => wrapSelection('**', '**', 'texto');
+$('bH').onclick = () => insertAtCursor('\n\n## Título\n\n', 5, 11);
+$('bLink').onclick = () => {
+  const url = prompt('Cole o endereço do link (começa com https://)');
+  if (!url) return;
+  if (!safeUrl(url)) { alert('Endereço inválido. Ele precisa começar com http:// ou https://'); return; }
+  wrapSelection('[', `](${url.trim()})`, 'texto do link');
+};
+$('bImg').onclick = () => {
+  const url = prompt('Cole o endereço direto do GIF ou da imagem (termina em .gif, .png, .jpg...)');
+  if (!url) return;
+  if (!safeUrl(url)) { alert('Endereço inválido. Ele precisa começar com http:// ou https://'); return; }
+  insertAtCursor(`\n\n![](${url.trim()})\n\n`);
+};
+let timer;
+function refreshPreview() {
+  const box = $('preview');
+  if (box.hidden) return;
+  clearTimeout(timer);
+  timer = setTimeout(() => renderContent(ta.value, box), 300);
+}
+$('bPrev').onclick = () => {
+  const box = $('preview');
+  box.hidden = !box.hidden;
+  $('bPrev').textContent = box.hidden ? 'Pré-visualizar' : 'Fechar pré-visualização';
+  if (!box.hidden) renderContent(ta.value, box);
+};
+ta.addEventListener('input', refreshPreview);

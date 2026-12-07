@@ -26,7 +26,9 @@ function validate(body) {
   const title = String(body.title || '').trim();
   const content = String(body.content || '').trim();
   if (!title || !content) return { error: 'Título e texto são obrigatórios.' };
-  const excerpt = String(body.excerpt || '').trim() || content.slice(0, 180);
+  const plain = content.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*#]/g, '').replace(/\s+/g, ' ').trim();
+  const excerpt = String(body.excerpt || '').trim() || plain.slice(0, 180);
   return { title, content, excerpt, published: !!body.published };
 }
 

@@ -18,7 +18,17 @@
       <input type="hidden" id="postId">
       <label for="t">Título</label><input type="text" id="t">
       <label for="e">Resumo (opcional)</label><input type="text" id="e" maxlength="200">
-      <label for="c">Texto (separe parágrafos com uma linha em branco)</label><textarea id="c"></textarea>
+      <label for="c">Texto (separe parágrafos com uma linha em branco)</label>
+      <div class="row" style="margin:0 0 .5rem">
+        <button type="button" class="ghost" id="bH">Título</button>
+        <button type="button" class="ghost" id="bBold">Negrito</button>
+        <button type="button" class="ghost" id="bLink">Link</button>
+        <button type="button" class="ghost" id="bImg">GIF / imagem</button>
+        <button type="button" class="ghost" id="bPrev">Pré-visualizar</button>
+      </div>
+      <textarea id="c"></textarea>
+      <p class="tag">Para colocar link numa palavra: selecione a palavra e clique em Link. Para GIF: copie o endereço da imagem (termina em .gif) e clique em GIF / imagem.</p>
+      <article id="preview" class="panel" hidden></article>
       <label class="check"><input type="checkbox" id="pub"> Publicar no blog</label>
       <p class="error" id="formErr" role="alert"></p>
       <div class="row"><button id="save">Salvar post</button><button class="ghost" id="reset">Limpar</button></div>
@@ -26,4 +36,4 @@
     <div class="panel"><h2 style="margin-top:0;font-size:1.1rem">Seus posts</h2><div id="items"></div></div>
   </section>
 </div></main>
-<script src="/js/admin.js"></script></body></html>
+<script src="/js/render.js"></script><script src="/js/admin.js"></script></body></html>

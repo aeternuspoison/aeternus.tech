@@ -1,41 +1,222 @@
-<!doctype html><html lang="pt-BR"><head><title>Área do autor — aeternus.tech</title>
-<meta name="robots" content="noindex">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:wght@400;600&display=swap">
-<link rel="stylesheet" href="/css/style.css"></head><body>
-<header class="site"><div class="wrap"><a class="brand" href="/">aeternus.tech</a><button class="ghost" id="logout" hidden>Sair</button></div></header>
-<main><div class="wrap">
-  <section class="panel" id="login">
-    <h1 style="font-size:1.4rem">Entrar</h1>
-    <label for="u">Usuário</label><input type="text" id="u" autocomplete="username">
-    <label for="p">Senha</label><input type="password" id="p" autocomplete="current-password">
-    <p class="error" id="loginErr" role="alert"></p>
-    <button id="loginBtn">Entrar</button>
-  </section>
-  <section id="dash" hidden>
-    <div class="panel">
-      <h1 style="font-size:1.4rem" id="formTitle">Novo post</h1>
-      <input type="hidden" id="postId">
-      <label for="t">Título</label><input type="text" id="t">
-      <label for="e">Resumo (opcional)</label><input type="text" id="e" maxlength="200">
-      <label for="d">Data de publicação (opcional)</label><input type="date" id="d">
-      <p class="tag">Deixe em branco para usar a data de hoje. Para trazer um post antigo, escolha a data original dele.</p>
-      <label for="c">Texto (separe parágrafos com uma linha em branco)</label>
-      <div class="row" style="margin:0 0 .5rem">
-        <button type="button" class="ghost" id="bH">Título</button>
-        <button type="button" class="ghost" id="bBold">Negrito</button>
-        <button type="button" class="ghost" id="bLink">Link</button>
-        <button type="button" class="ghost" id="bImg">GIF / imagem</button>
-        <button type="button" class="ghost" id="bPrev">Pré-visualizar</button>
-      </div>
-      <textarea id="c"></textarea>
-      <p class="tag">Para colocar link numa palavra: selecione a palavra e clique em Link. Para GIF: copie o endereço da imagem (termina em .gif) e clique em GIF / imagem.</p>
-      <article id="preview" class="panel" hidden></article>
-      <label class="check"><input type="checkbox" id="pub"> Publicar no blog</label>
-      <p class="error" id="formErr" role="alert"></p>
-      <div class="row"><button id="save">Salvar post</button><button class="ghost" id="reset">Limpar</button></div>
-    </div>
-    <div class="panel"><h2 style="margin-top:0;font-size:1.1rem">Seus posts</h2><div id="items"></div></div>
-  </section>
-</div></main>
-<script src="/js/render.js"></script><script src="/js/admin.js"></script></body></html>
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Área do autor — aeternus.tech</title>
+
+    <meta name="robots" content="noindex">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:wght@400;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header class="site">
+        <div class="wrap">
+            <div class="brand-container">
+                <img
+                    src="./imgs/icon.png"
+                    alt="Logo do blog"
+                    class="logo"
+                >
+
+                <a class="brand" href="/">
+                    aeternus.tech
+                </a>
+            </div>
+
+            <button
+                class="ghost"
+                id="logout"
+                hidden
+            >
+                Sair
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div class="wrap">
+
+            <!-- Login -->
+            <section class="panel" id="login">
+                <h1 class="panel-title">
+                    Entrar
+                </h1>
+
+                <label for="u">Usuário</label>
+                <input
+                    type="text"
+                    id="u"
+                    autocomplete="username"
+                >
+
+                <label for="p">Senha</label>
+                <input
+                    type="password"
+                    id="p"
+                    autocomplete="current-password"
+                >
+
+                <p
+                    class="error"
+                    id="loginErr"
+                    role="alert"
+                ></p>
+
+                <button id="loginBtn">
+                    Entrar
+                </button>
+            </section>
+
+            <!-- Painel administrativo -->
+            <section id="dash" hidden>
+
+                <!-- Editor de publicações -->
+                <div class="panel">
+                    <h1 class="panel-title" id="formTitle">
+                        Novo post
+                    </h1>
+
+                    <input type="hidden" id="postId">
+
+                    <label for="t">Título</label>
+                    <input type="text" id="t">
+
+                    <label for="e">Resumo (opcional)</label>
+                    <input
+                        type="text"
+                        id="e"
+                        maxlength="200"
+                    >
+
+                    <label for="d">
+                        Data de publicação (opcional)
+                    </label>
+
+                    <input type="date" id="d">
+
+                    <p class="tag">
+                        Deixe em branco para usar a data de hoje.
+                        Para trazer um post antigo, escolha a data original dele.
+                    </p>
+
+                    <label for="c">
+                        Texto (separe parágrafos com uma linha em branco)
+                    </label>
+
+                    <!-- Ferramentas de edição -->
+                    <div class="row editor-toolbar">
+                        <button
+                            type="button"
+                            class="ghost"
+                            id="bH"
+                        >
+                            Título
+                        </button>
+
+                        <button
+                            type="button"
+                            class="ghost"
+                            id="bBold"
+                        >
+                            Negrito
+                        </button>
+
+                        <button
+                            type="button"
+                            class="ghost"
+                            id="bLink"
+                        >
+                            Link
+                        </button>
+
+                        <button
+                            type="button"
+                            class="ghost"
+                            id="bImg"
+                        >
+                            GIF / imagem
+                        </button>
+
+                        <button
+                            type="button"
+                            class="ghost"
+                            id="bPrev"
+                        >
+                            Pré-visualizar
+                        </button>
+                    </div>
+
+                    <textarea id="c"></textarea>
+
+                    <p class="tag">
+                        Para colocar link numa palavra: selecione a palavra
+                        e clique em Link. Para GIF: copie o endereço da imagem
+                        (termina em .gif) e clique em GIF / imagem.
+                    </p>
+
+                    <!-- Pré-visualização -->
+                    <article
+                        id="preview"
+                        class="panel preview"
+                        hidden
+                    ></article>
+
+                    <!-- Publicação -->
+                    <label class="check" for="pub">
+                        <input type="checkbox" id="pub">
+                        Publicar no blog
+                    </label>
+
+                    <p
+                        class="error"
+                        id="formErr"
+                        role="alert"
+                    ></p>
+
+                    <div class="row">
+                        <button id="save">
+                            Salvar post
+                        </button>
+
+                        <button
+                            class="ghost"
+                            id="reset"
+                        >
+                            Limpar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lista de publicações -->
+                <section class="panel">
+                    <h2 class="admin-heading">
+                        Seus posts
+                    </h2>
+
+                    <div id="items"></div>
+                </section>
+
+            </section>
+        </div>
+    </main>
+
+    <script src="/js/render.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
